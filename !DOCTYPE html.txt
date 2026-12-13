@@ -46,9 +46,24 @@ h1{font:900 clamp(30px,7vw,56px)/1 "Courier New",monospace;color:var(--gold);tex
 <div id="ov"></div>
 <script>
 /* ==========================================================
-   CONFIGURAÇÃO DO FIREBASE - COLE SUAS CHAVES AQUI
+   CONFIGURAÇÃO DO FIREBASE - const firebaseConfig={
+ apiKey:"AIzaSyExemploFicticio123",
+ authDomain:"feaac-game.firebaseapp.com",
+ databaseURL:"https://feaac-game-default-rtdb.firebaseio.com",
+ projectId:"feaac-game",
+ storageBucket:"feaac-game.appspot.com",
+ messagingSenderId:"123456789012",
+ appId:"1:123456789012:web:abcdef123456"};
    Console Firebase > Configurações do projeto > Seus apps > Web.
-   Enquanto os valores abaixo forem "COLE_...", o jogo NÃO quebra:
+   Enquanto os valores abaixo forem "const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "feaac-game.firebaseapp.com",
+  databaseURL: "https://feaac-game-default-rtdb.firebaseio.com",
+  projectId: "feaac-game",
+  storageBucket: "feaac-game.appspot.com",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef"
+};", o jogo NÃO quebra:
    o ranking usa o localStorage deste aparelho automaticamente.
    ========================================================== */
 const firebaseConfig={
@@ -60,7 +75,15 @@ const firebaseConfig={
  messagingSenderId:"685960320931",
  appId:"1:685960320931:web:f52c65b9243803ee426c16"};
 let DB=null;
-try{if(window.firebase&&!/COLE_/.test(firebaseConfig.apiKey+firebaseConfig.databaseURL)){firebase.initializeApp(firebaseConfig);DB=firebase.database()}}catch(e){console.warn('Firebase indisponível, usando ranking local',e);DB=null}
+try{if(window.firebase&&!/const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "feaac-game.firebaseapp.com",
+  databaseURL: "https://feaac-game-default-rtdb.firebaseio.com",
+  projectId: "feaac-game",
+  storageBucket: "feaac-game.appspot.com",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef"
+};_/.test(firebaseConfig.apiKey+firebaseConfig.databaseURL)){firebase.initializeApp(firebaseConfig);DB=firebase.database()}}catch(e){console.warn('Firebase indisponível, usando ranking local',e);DB=null}
 /* ========================================================== */
 const C=document.getElementById('c'),X=C.getContext('2d'),W=800,H=400,GY=330,OV=document.getElementById('ov');
 const CH=[
